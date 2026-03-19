@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user, typically a trainer or admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["trainer", "admin"] }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A training course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "A training room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "capacity": { "type": "number" }
+      },
+      "required": ["id", "name", "capacity"]
+    },
+    "Equipment": {
+      "title": "Equipment",
+      "description": "Training equipment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "capacity": { "type": "number" }
+      },
+      "required": ["id", "name", "capacity"]
+    },
+    "Learner": {
+      "title": "Learner",
+      "description": "A student or learner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "corpId": { "type": "string" },
+        "cqpmId": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "surname": { "type": "string" },
+        "firstName": { "type": "string" },
+        "otherProperties": { "type": "object" }
+      },
+      "required": ["id", "email", "surname", "firstName"]
+    },
+    "Session": {
+      "title": "Session",
+      "description": "A scheduled training session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "courseId": { "type": "string" },
+        "trainerId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "equipmentIds": { "type": "array", "items": { "type": "string" } },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "maxCapacity": { "type": "number" },
+        "currentLearnersCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "cancelled"] }
+      },
+      "required": ["id", "courseId", "trainerId", "roomId", "startTime", "endTime", "maxCapacity", "status"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Attendance record for a learner in a session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "learnerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "early-departure", "no-show", "leave", "unplanned-absence", "sick-child", "external-training"] },
+        "latenessMinutes": { "type": "number" },
+        "earlyDepartureMinutes": { "type": "number" }
+      },
+      "required": ["id", "sessionId", "learnerId", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "Users of the app" },
+    "/courses/{courseId}": { "schema": "Course", "description": "Available courses" },
+    "/rooms/{roomId}": { "schema": "Room", "description": "Training rooms" },
+    "/equipment/{equipmentId}": { "schema": "Equipment", "description": "Training equipment" },
+    "/learners/{learnerId}": { "schema": "Learner", "description": "Learners database" },
+    "/sessions/{sessionId}": { "schema": "Session", "description": "Scheduled sessions" },
+    "/sessions/{sessionId}/attendance/{attendanceId}": { "schema": "Attendance", "description": "Attendance records for a session" }
+  }
+}
